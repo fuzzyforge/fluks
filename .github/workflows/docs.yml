@@ -22,22 +22,22 @@ jobs:
     name: Generate Yupiik Minisite
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
           cache: maven
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build minisite with yupiik-tools-maven-plugin
         run: |
           BASE_URL="${{ steps.pages.outputs.base_url }}"
           BASE_URL="${BASE_URL/#http:\/\//https:\/\/}"
           BASE_URL="${BASE_URL%/}"
           mvn -s .github/maven-ci-settings.xml -Daether.connector.http.retryHandler.count=5 -f fluks-doc/pom.xml package -Dminisite.base="${BASE_URL}" --batch-mode --no-transfer-progress
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: fluks-doc/target/minisite
 
@@ -50,4 +50,4 @@ jobs:
     needs: build
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
