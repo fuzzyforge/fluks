@@ -45,8 +45,8 @@
                     <generateIndex>true</generateIndex>
                     <generateSiteMap>true</generateSiteMap>
                     <templateAddLeftMenu>true</templateAddLeftMenu>
-                    <customHead><![CDATA[<link rel="stylesheet" href="${minisite.base}/css/fuzzyforge-theme.css">]]></customHead>
-                    <customScripts><![CDATA[<script src="${minisite.base}/js/lang-switch.js"></script>]]></customScripts>
+                    <customHead><![CDATA[<link rel="stylesheet" href="https://theme.fuzzyforge.org/minisite.css">]]></customHead>
+                    <customScripts><![CDATA[<script src="https://theme.fuzzyforge.org/minisite-lang-switch.js"></script>]]></customScripts>
                     <templateExtensionPoints>
                         <socialLinks><![CDATA[<li class="list-inline-item"><a title="FuzzyForge Website" href="https://fuzzyforge.org/"><i class="fas fa-globe fa-fw"></i></a></li><li class="list-inline-item"><a title="GitHub — FuzzyForge" href="https://github.com/fuzzyforge/fluks"><i class="fab fa-github fa-fw"></i></a></li>]]></socialLinks>
                         <socialLinksFooter><![CDATA[<li class="list-inline-item"><a title="FuzzyForge Website" href="https://fuzzyforge.org/"><i class="fas fa-globe fa-fw"></i></a></li><li class="list-inline-item"><a title="GitHub — FuzzyForge" href="https://github.com/fuzzyforge/fluks"><i class="fab fa-github fa-fw"></i></a></li>]]></socialLinksFooter>
