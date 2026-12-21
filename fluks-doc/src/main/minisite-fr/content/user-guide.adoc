@@ -1,0 +1,29 @@
+= Guide Utilisateur
+:minisite-index: 100
+:minisite-index-title: Guide Utilisateur
+:minisite-index-description: Ajoutez des sources RSS/Atom, GitHub Releases, Maven Central ou YouTube, configurez vos règles anti-bruit, cherchez avec Apache Lucene et envoyez vos digests email.
+:minisite-index-icon: fas fa-rss
+
+== Vue d'ensemble
+
+**Fluks** centralise votre veille technique, open source et culturelle dans une seule PWA rapide, auto-hébergée et sans bruit.
+
+== Sources supportées
+
+* **RSS 2.0 / Atom 1.0** : blogs techniques, webzines metal/musique, listes de diffusion `lists.apache.org`.
+* **GitHub Releases** : saisissez simplement `owner/repo` (ex. `apache/camel` ou `yupiik/fusion`).
+* **Maven Central** : saisissez `groupId:artifactId` (ex. `org.apache.camel:camel-core`).
+* **YouTube** : saisissez l'identifiant de chaîne (`UC...`) ou son URL Atom — sans clé API.
+
+== Règles anti-bruit & priorités
+
+Dans l'onglet **Règles & Digest**, créez des règles par mots-clés ou expressions régulières :
+
+* `URGENT` : met l'article en alerte rouge et envoie un email SMTP immédiat (si SMTP est configuré).
+* `HIGHLIGHT` : distingue l'article avec un badge ambre `★`.
+* `MUTE` : masque automatiquement les contenus bruyants du flux principal.
+* `TAG` : applique automatiquement un ou plusieurs tags.
+
+== Recherche plein texte (Apache Lucene)
+
+La barre de recherche interroge l'index **Apache Lucene 10** embarqué (titre, résumé, tags, source, auteur) en quelques millisecondes, avec isolation stricte par utilisateur.

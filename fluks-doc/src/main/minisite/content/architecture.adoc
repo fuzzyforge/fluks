@@ -1,0 +1,18 @@
+= Architecture & Deployment
+:minisite-index: 200
+:minisite-index-title: Architecture & Deployment
+:minisite-index-description: Java 21, Yupiik Fusion, Apache Camel 4, embedded Apache Lucene 10, PostgreSQL 16, OIDC Passkeys and Raspberry Pi deployment.
+:minisite-index-icon: fas fa-sitemap
+
+== Technology Stack
+
+* **Backend**: Java 21 + **Yupiik Fusion 1.3** (compile-time DI, zero reflection, ~2 s startup).
+* **Ingestion & Email**: **Apache Camel 4.24** (`camel-http` for multi-source polling, `camel-mail` for SMTP digests & urgent alerts).
+* **Search Engine**: Embedded **Apache Lucene 10** (`FSDirectory`) with per-user isolation and weighted multi-field queries (`title^3`, `tags^2`, `sourceName^1.5`, `summary`, `author`).
+* **Database**: PostgreSQL 16 (direct JDBC via Fusion `ContextLessDatabase`).
+* **Frontend**: React 19 + TypeScript + Vite PWA styled with the **FuzzyForge** dark-first skin.
+* **Security**: Standard OIDC JWT (RS256) compatible with **Pocket ID v3** and **Keycloak 26** (or local dev mode with `fluks.oidcEnabled=false`).
+
+== Self-Hosting on Raspberry Pi
+
+See `deploy/pi/docker-compose.yml` for a lightweight multi-arch (`amd64` / `arm64`) stack running alongside Katalog and Pocket ID.

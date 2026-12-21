@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.fuzzyforge.fluks</groupId>
+    <artifactId>fluks-doc</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Fluks Documentation</name>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <yupiik-tools.version>1.3.1</yupiik-tools.version>
+        <minisite.base>https://fluks.fuzzyforge.org</minisite.base>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>io.yupiik.maven</groupId>
+                <artifactId>yupiik-tools-maven-plugin</artifactId>
+                <version>${yupiik-tools.version}</version>
+                <configuration>
+                    <source>${project.basedir}/src/main/minisite</source>
+                    <target>${project.build.directory}/minisite</target>
+                    <siteBase>${minisite.base}</siteBase>
+                    <title>Fluks</title>
+                    <description>Self-hosted personal watch &amp; smart alert aggregator powered by Apache Camel 4, Apache Lucene 10, Yupiik Fusion and React 19 PWA.</description>
+                    <logoText>Fluks</logoText>
+                    <logoSideText>Docs</logoSideText>
+                    <indexText>Fluks Documentation</indexText>
+                    <indexSubTitle>Self-hosted personal watch &amp; smart alert aggregator (Apache Camel · Apache Lucene · Yupiik Fusion · PWA)</indexSubTitle>
+                    <copyright>FuzzyForge — Apache License 2.0</copyright>
+                    <addCodeCopyButton>true</addCodeCopyButton>
+                    <generateIndex>true</generateIndex>
+                    <generateSiteMap>true</generateSiteMap>
+                    <templateAddLeftMenu>true</templateAddLeftMenu>
+                    <customHead><![CDATA[<link rel="stylesheet" href="${minisite.base}/css/fuzzyforge-theme.css">]]></customHead>
+                    <customScripts><![CDATA[<script src="${minisite.base}/js/lang-switch.js"></script>]]></customScripts>
+                    <templateExtensionPoints>
+                        <socialLinks><![CDATA[<li class="list-inline-item"><a title="FuzzyForge Website" href="https://fuzzyforge.org/"><i class="fas fa-globe fa-fw"></i></a></li><li class="list-inline-item"><a title="GitHub — FuzzyForge" href="https://github.com/fuzzyforge/fluks"><i class="fab fa-github fa-fw"></i></a></li>]]></socialLinks>
+                        <socialLinksFooter><![CDATA[<li class="list-inline-item"><a title="FuzzyForge Website" href="https://fuzzyforge.org/"><i class="fas fa-globe fa-fw"></i></a></li><li class="list-inline-item"><a title="GitHub — FuzzyForge" href="https://github.com/fuzzyforge/fluks"><i class="fab fa-github fa-fw"></i></a></li>]]></socialLinksFooter>
+                        <copyrightLine><![CDATA[<nav class="footer-bar"><a class="legal-link" href="https://fuzzyforge.org/">FuzzyForge</a><a class="legal-link" href="https://github.com/fuzzyforge/fluks/blob/main/LICENSE">Apache License 2.0</a></nav>]]></copyrightLine>
+                    </templateExtensionPoints>
+                    <attributes>
+                        <minisiteBase>${minisite.base}</minisiteBase>
+                        <minisite-menu-1>/user-guide.html</minisite-menu-1>
+                        <minisite-menu-1-title>User Guide</minisite-menu-1-title>
+                        <minisite-menu-1-icon>fas fa-rss</minisite-menu-1-icon>
+                        <minisite-menu-2>/architecture.html</minisite-menu-2>
+                        <minisite-menu-2-title>Architecture &amp; Deployment</minisite-menu-2-title>
+                        <minisite-menu-2-icon>fas fa-sitemap</minisite-menu-2-icon>
+                    </attributes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>generate-minisite-en</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>minisite</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>generate-minisite-fr</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>minisite</goal>
+                        </goals>
+                        <configuration>
+                            <source>${project.basedir}/src/main/minisite-fr</source>
+                            <target>${project.build.directory}/minisite/fr</target>
+                            <siteBase>${minisite.base}/fr</siteBase>
+                            <description>Agrégateur de veille personnelle et d'alertes auto-hébergé propulsé par Apache Camel 4, Apache Lucene 10, Yupiik Fusion et React 19 PWA.</description>
+                            <logoSideText>Docs FR</logoSideText>
+                            <indexText>Documentation Fluks</indexText>
+                            <indexSubTitle>Agrégateur de veille personnelle &amp; alertes intelligentes (Apache Camel · Apache Lucene · Yupiik Fusion · PWA)</indexSubTitle>
+                            <attributes>
+                                <minisiteBase>${minisite.base}</minisiteBase>
+                                <minisite-menu-1>/user-guide.html</minisite-menu-1>
+                                <minisite-menu-1-title>Guide Utilisateur</minisite-menu-1-title>
+                                <minisite-menu-1-icon>fas fa-rss</minisite-menu-1-icon>
+                                <minisite-menu-2>/architecture.html</minisite-menu-2>
+                                <minisite-menu-2-title>Architecture &amp; Déploiement</minisite-menu-2-title>
+                                <minisite-menu-2-icon>fas fa-sitemap</minisite-menu-2-icon>
+                            </attributes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

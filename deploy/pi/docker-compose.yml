@@ -1,0 +1,56 @@
+services:
+  fluks-postgres:
+    image: postgres:16-alpine
+    container_name: fluks-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fluks
+      POSTGRES_USER: fluks
+      POSTGRES_PASSWORD: ${FLUKS_DB_PASSWORD:-fluks_change_me}
+    volumes:
+      - fluks_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fluks -d fluks"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  fluks-backend:
+    image: ghcr.io/fuzzyforge/fluks-backend:latest
+    container_name: fluks-backend
+    restart: unless-stopped
+    depends_on:
+      fluks-postgres:
+        condition: service_healthy
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx192m"
+      FUSION_PERSISTENCE_DATASOURCE_URL: jdbc:postgresql://fluks-postgres:5432/fluks
+      FUSION_PERSISTENCE_DATASOURCE_USERNAME: fluks
+      FUSION_PERSISTENCE_DATASOURCE_PASSWORD: ${FLUKS_DB_PASSWORD:-fluks_change_me}
+      FUSION_PERSISTENCE_DATASOURCE_DRIVER: org.postgresql.Driver
+      FUSION_PERSISTENCE_CONTEXTLESS: "true"
+      FLUKS_LUCENEINDEXDIR: /data/lucene
+      FLUKS_OIDCENABLED: ${FLUKS_OIDC_ENABLED:-false}
+      FLUKS_OIDCISSUER: ${FLUKS_OIDC_ISSUER:-}
+      FLUKS_OIDCCLIENTID: ${FLUKS_OIDC_CLIENT_ID:-fluks-web}
+      FLUKS_SMTPHOST: ${FLUKS_SMTP_HOST:-}
+      FLUKS_SMTPPORT: ${FLUKS_SMTP_PORT:-587}
+      FLUKS_SMTPUSERNAME: ${FLUKS_SMTP_USERNAME:-}
+      FLUKS_SMTPPASSWORD: ${FLUKS_SMTP_PASSWORD:-}
+      FLUKS_DIGESTTO: ${FLUKS_DIGEST_TO:-}
+      FLUKS_GITHUBTOKEN: ${FLUKS_GITHUB_TOKEN:-}
+    volumes:
+      - fluks_lucene_data:/data/lucene
+
+  fluks-web:
+    image: ghcr.io/fuzzyforge/fluks-web:latest
+    container_name: fluks-web
+    restart: unless-stopped
+    depends_on:
+      - fluks-backend
+    ports:
+      - "${FLUKS_HTTP_PORT:-8082}:80"
+
+volumes:
+  fluks_postgres_data:
+  fluks_lucene_data:

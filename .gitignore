@@ -1,0 +1,27 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Local data / Lucene index
+fluks-data/
+*.db
+
+# Env & secrets
+.env
+.env.local
+deploy/pi/.env
+deploy/pi/backups/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

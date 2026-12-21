@@ -1,0 +1,29 @@
+= User Guide
+:minisite-index: 100
+:minisite-index-title: User Guide
+:minisite-index-description: Add RSS/Atom, GitHub Releases, Maven Central or YouTube sources, configure anti-noise rules, search with Apache Lucene, and send email digests.
+:minisite-index-icon: fas fa-rss
+
+== Overview
+
+**Fluks** unifies your technical, open-source, and cultural watch in a single fast, privacy-first PWA.
+
+== Supported Source Types
+
+* **RSS 2.0 / Atom 1.0**: tech blogs, metal/music webzines, `lists.apache.org` mailing lists.
+* **GitHub Releases**: enter `owner/repo` (e.g. `apache/camel` or `yupiik/fusion`) to track new releases automatically.
+* **Maven Central**: enter `groupId:artifactId` (e.g. `org.apache.camel:camel-core`) to track published versions.
+* **YouTube**: enter a channel ID (`UC...`) or its Atom feed URL — no API key required.
+
+== Anti-Noise Rules & Priorities
+
+Create keyword or regex rules in the **Rules & Digest** tab:
+
+* `URGENT`: highlights the item in red and triggers an immediate SMTP email alert (if SMTP is configured).
+* `HIGHLIGHT`: marks the item with an amber star badge.
+* `MUTE`: hides noisy items from your main feed automatically.
+* `TAG`: appends custom tags to matching items.
+
+== Full-Text Search (Apache Lucene)
+
+Use the search bar at the top of the **Feed** view to search across titles, summaries, tags, sources, and authors in milliseconds using the embedded **Apache Lucene 10** index.
