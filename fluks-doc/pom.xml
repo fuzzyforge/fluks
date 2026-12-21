@@ -37,7 +37,7 @@
                     <title>Fluks</title>
                     <description>Self-hosted personal watch &amp; smart alert aggregator powered by Apache Camel 4, Apache Lucene 10, Yupiik Fusion and React 19 PWA.</description>
                     <logoText>Fluks</logoText>
-                    <logoSideText>v${project.version}</logoSideText>
+                    <logoSideText>Docs</logoSideText>
                     <indexText>Fluks Documentation</indexText>
                     <indexSubTitle>Self-hosted personal watch &amp; smart alert aggregator (Apache Camel · Apache Lucene · Yupiik Fusion · PWA)</indexSubTitle>
                     <copyright>FuzzyForge — Apache License 2.0</copyright>
@@ -81,7 +81,7 @@
                             <target>${project.build.directory}/minisite/fr</target>
                             <siteBase>${minisite.base}/fr</siteBase>
                             <description>Agrégateur de veille personnelle et d'alertes auto-hébergé propulsé par Apache Camel 4, Apache Lucene 10, Yupiik Fusion et React 19 PWA.</description>
-                            <logoSideText>FR · v${project.version}</logoSideText>
+                            <logoSideText>Docs FR</logoSideText>
                             <indexText>Documentation Fluks</indexText>
                             <indexSubTitle>Agrégateur de veille personnelle &amp; alertes intelligentes (Apache Camel · Apache Lucene · Yupiik Fusion · PWA)</indexSubTitle>
                             <attributes>
